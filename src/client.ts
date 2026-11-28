@@ -8,7 +8,8 @@ export function createHttpClient(endpoint: string) {
       ...init,
       headers: init.body ? { "content-type": "application/json" } : undefined,
     });
-    if (!res.ok) throw new Error(`feedback-mini: ${init.method ?? "GET"} ${endpoint} ${res.status}`);
+    if (!res.ok)
+      throw new Error(`feedback-mini: ${init.method ?? "GET"} ${endpoint} ${res.status}`);
     return (await res.json()) as T;
   };
   return {

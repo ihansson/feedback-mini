@@ -48,9 +48,10 @@ export function nearestHeadingAbove(docY: number): string {
 }
 
 /** Where to draw a pin, in document coordinates. Falls back to the saved click point. */
-export function pinPosition(
-  item: Pick<FeedbackItem, "selector" | "offset" | "pageX" | "pageY">,
-): { x: number; y: number } {
+export function pinPosition(item: Pick<FeedbackItem, "selector" | "offset" | "pageX" | "pageY">): {
+  x: number;
+  y: number;
+} {
   let el: Element | null = null;
   try {
     el = document.querySelector(item.selector);

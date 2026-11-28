@@ -257,7 +257,12 @@ export function FeedbackWidget({
         {draft && draft.page === pathname && (
           <div className="fbm-anchor" style={{ left: draft.pageX, top: draft.pageY }}>
             <span className="fbm-pin fbm-mono">#{data.nextId}</span>
-            <div className="fbm-card" role="dialog" aria-label="New feedback" style={{ width: 320 }}>
+            <div
+              className="fbm-card"
+              role="dialog"
+              aria-label="New feedback"
+              style={{ width: 320 }}
+            >
               <p className="fbm-eyebrow fbm-mono">{draft.nearestHeading || draft.selector}</p>
               <textarea
                 className="fbm-textarea"

@@ -30,7 +30,10 @@ export interface FeedbackFile {
 }
 
 /** What the widget sends when a comment is saved. */
-export type NewFeedback = Omit<FeedbackItem, "id" | "status" | "createdAt" | "resolution" | "resolvedAt">;
+export type NewFeedback = Omit<
+  FeedbackItem,
+  "id" | "status" | "createdAt" | "resolution" | "resolvedAt"
+>;
 
 export type FeedbackUpdate = Partial<Pick<FeedbackItem, "status" | "comment" | "resolution">> & {
   id: number;
