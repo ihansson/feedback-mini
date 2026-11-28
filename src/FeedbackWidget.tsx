@@ -214,13 +214,17 @@ export function FeedbackWidget({
 
   return createPortal(
     <div {...{ [ROOT_ATTR]: "" }} style={rootStyle}>
-      <div className="fbm-layer" style={{ zIndex: zIndex + 1 }}>
+      <div className="fbm-layer" style={{ zIndex: zIndex + 3 }}>
         {pins.map((item) => {
           const { x, y } = pinPosition(item);
           const done = item.status === "done";
           const isActive = active === item.id;
           return (
-            <div key={item.id} className="fbm-anchor" style={{ left: x, top: y }}>
+            <div
+              key={item.id}
+              className="fbm-anchor"
+              style={{ left: x, top: y, zIndex: isActive ? 1 : undefined }}
+            >
               <button
                 type="button"
                 className="fbm-pin fbm-mono"
@@ -255,7 +259,7 @@ export function FeedbackWidget({
         })}
 
         {draft && draft.page === pathname && (
-          <div className="fbm-anchor" style={{ left: draft.pageX, top: draft.pageY }}>
+          <div className="fbm-anchor" style={{ left: draft.pageX, top: draft.pageY, zIndex: 2 }}>
             <span className="fbm-pin fbm-mono">#{data.nextId}</span>
             <div
               className="fbm-card"
