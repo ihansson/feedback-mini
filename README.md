@@ -34,7 +34,6 @@ Install it as a regular dependency: your layout and route import it, so it has t
 // app/api/feedback/route.ts
 import { createFeedbackRoute } from "@ianhan/feedback-mini/next";
 
-export const dynamic = "force-dynamic";
 export const { GET, POST, PATCH, DELETE } = createFeedbackRoute();
 ```
 
@@ -78,7 +77,7 @@ Whether you commit `feedback/feedback.json` is up to you. Committing it lets you
 
 ### `<DevFeedback>` (from `@ianhan/feedback-mini/next`)
 
-An async Server Component. It renders `<FeedbackWidget>` when `NODE_ENV` is `development` and renders nothing otherwise. Accepts the same props as `FeedbackWidget`.
+Renders `<FeedbackWidget>` when `NODE_ENV` is `development` and nothing otherwise. The check is replaced at build time, so production bundles contain no widget code. Use it in Server or Client Components; it accepts the same props as `FeedbackWidget`.
 
 ### `<FeedbackWidget>` (from `@ianhan/feedback-mini`)
 
