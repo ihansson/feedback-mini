@@ -9,7 +9,7 @@ import type { FeedbackFile, FeedbackItem, FeedbackStatus, NewFeedback } from "./
 export interface FeedbackWidgetProps {
   /** Route created with `createFeedbackRoute()`. Defaults to `/api/feedback`. */
   endpoint?: string;
-  /** Corner for the button and panel. Defaults to `bottom-left`. */
+  /** Corner for the button and panel. Defaults to `bottom-right`, clear of the Next.js dev indicator. */
   position?: "bottom-left" | "bottom-right";
   /** Accent colour for pins and buttons. */
   accentColor?: string;
@@ -31,7 +31,7 @@ const currentPath = () => (typeof window === "undefined" ? "/" : window.location
  */
 export function FeedbackWidget({
   endpoint = "/api/feedback",
-  position = "bottom-left",
+  position = "bottom-right",
   accentColor,
   pollInterval = 5000,
   zIndex = 2147483000,

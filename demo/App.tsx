@@ -72,7 +72,9 @@ export function App() {
         <pre>{file ? JSON.stringify(file, null, 2) : ""}</pre>
       </aside>
 
-      {ready && <FeedbackWidget endpoint={ENDPOINT} pollInterval={0} defaultOpen />}
+      {ready && (
+        <FeedbackWidget endpoint={ENDPOINT} pollInterval={0} position="bottom-left" defaultOpen />
+      )}
     </>
   );
 }
