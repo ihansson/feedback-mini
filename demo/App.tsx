@@ -18,7 +18,7 @@ export function App() {
       <div className="demo-note" role="note">
         <strong>UI demo.</strong> Nothing is saved. In your project the widget only runs in
         development and writes to <code>feedback/feedback.json</code>.{" "}
-        <a href="https://github.com/ianhan/feedback-mini">GitHub</a>
+        <a href="https://github.com/ihansson/feedback-mini">GitHub</a>
       </div>
 
       <div className="site">

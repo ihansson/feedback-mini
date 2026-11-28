@@ -18,7 +18,7 @@
     "forceConsistentCasingInFileNames": true,
     "noEmit": true,
     "paths": {
-      "@ianhan/feedback-mini": ["./src/index.ts"]
+      "@ihansson/feedback-mini": ["./src/index.ts"]
     }
   },
   "include": ["src", "test", "demo", "*.config.ts"]

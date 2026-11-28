@@ -9,4 +9,4 @@ export {
 export type { FeedbackFile, FeedbackItem, FeedbackStatus } from "./types";
 
 // Re-exported through the package's client entry so the "use client" boundary stays intact.
-export { DevFeedback, type DevFeedbackProps } from "@ianhan/feedback-mini";
+export { DevFeedback, type DevFeedbackProps } from "@ihansson/feedback-mini";

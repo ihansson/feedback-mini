@@ -14,7 +14,7 @@ export default defineConfig({
   target: "es2022",
   // The Next entry loads the widget through the package's own client entry so
   // the "use client" boundary stays intact.
-  external: ["react", "react-dom", "@ianhan/feedback-mini"],
+  external: ["react", "react-dom", "@ihansson/feedback-mini"],
   // Bundlers drop module-level directives, so add it once the build is done.
   async onSuccess() {
     for (const file of CLIENT_OUTPUTS) {

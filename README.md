@@ -1,12 +1,12 @@
-# @ianhan/feedback-mini
+# @ihansson/feedback-mini
 
-[![npm](https://img.shields.io/npm/v/@ianhan/feedback-mini)](https://www.npmjs.com/package/@ianhan/feedback-mini)
-[![CI](https://github.com/ianhan/feedback-mini/actions/workflows/ci.yml/badge.svg)](https://github.com/ianhan/feedback-mini/actions/workflows/ci.yml)
-[![license](https://img.shields.io/npm/l/@ianhan/feedback-mini)](./LICENSE)
+[![npm](https://img.shields.io/npm/v/@ihansson/feedback-mini)](https://www.npmjs.com/package/@ihansson/feedback-mini)
+[![CI](https://github.com/ihansson/feedback-mini/actions/workflows/ci.yml/badge.svg)](https://github.com/ihansson/feedback-mini/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/@ihansson/feedback-mini)](./LICENSE)
 
 Click any element on localhost, pin a comment to it, and let your coding agent work through the list. Feedback lives in a plain `feedback/feedback.json` next to your code. There are no accounts, no SaaS and nothing deployed.
 
-**[UI demo →](https://ianhan.github.io/feedback-mini/)** (nothing is saved in the demo)
+**[UI demo →](https://ihansson.github.io/feedback-mini/)** (nothing is saved in the demo)
 
 ![Picking an element and writing a comment, with the resulting feedback.json alongside](./docs/images/pick-and-comment.png)
 
@@ -21,7 +21,7 @@ Telling an agent "the second button under the third heading on the blog page" is
 ## Install
 
 ```sh
-npm install @ianhan/feedback-mini
+npm install @ihansson/feedback-mini
 ```
 
 Install it as a regular dependency: your layout and route import it, so it has to resolve during `next build`, even though nothing from it runs in production.
@@ -32,7 +32,7 @@ Install it as a regular dependency: your layout and route import it, so it has t
 
 ```ts
 // app/api/feedback/route.ts
-import { createFeedbackRoute } from "@ianhan/feedback-mini/next";
+import { createFeedbackRoute } from "@ihansson/feedback-mini/next";
 
 export const { GET, POST, PATCH, DELETE } = createFeedbackRoute();
 ```
@@ -41,7 +41,7 @@ export const { GET, POST, PATCH, DELETE } = createFeedbackRoute();
 
 ```tsx
 // app/layout.tsx
-import { DevFeedback } from "@ianhan/feedback-mini/next";
+import { DevFeedback } from "@ihansson/feedback-mini/next";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -75,11 +75,11 @@ Whether you commit `feedback/feedback.json` is up to you. Committing it lets you
 
 ## API
 
-### `<DevFeedback>` (from `@ianhan/feedback-mini/next`)
+### `<DevFeedback>` (from `@ihansson/feedback-mini/next`)
 
 Renders `<FeedbackWidget>` when `NODE_ENV` is `development` and nothing otherwise. The check is replaced at build time, so production bundles contain no widget code. Use it in Server or Client Components; it accepts the same props as `FeedbackWidget`.
 
-### `<FeedbackWidget>` (from `@ianhan/feedback-mini`)
+### `<FeedbackWidget>` (from `@ihansson/feedback-mini`)
 
 The client component itself, for use with your own dev-only guard.
 
@@ -94,7 +94,7 @@ The client component itself, for use with your own dev-only guard.
 
 Keyboard: <kbd>Esc</kbd> cancels picking or a draft, and <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>Enter</kbd> saves.
 
-### `createFeedbackRoute(options?)` (from `@ianhan/feedback-mini/next`)
+### `createFeedbackRoute(options?)` (from `@ihansson/feedback-mini/next`)
 
 Returns `{ GET, POST, PATCH, DELETE }` handlers built on the Web `Request`/`Response` API.
 

@@ -1,5 +1,5 @@
 {
-  "name": "@ianhan/feedback-mini",
+  "name": "@ihansson/feedback-mini",
   "version": "0.1.0",
   "description": "Click any element on localhost, pin a comment to it, and let your coding agent work through a plain feedback.json in your repo.",
   "keywords": [
@@ -11,11 +11,11 @@
     "react",
     "devtools"
   ],
-  "homepage": "https://ianhan.github.io/feedback-mini/",
-  "bugs": "https://github.com/ianhan/feedback-mini/issues",
+  "homepage": "https://ihansson.github.io/feedback-mini/",
+  "bugs": "https://github.com/ihansson/feedback-mini/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ianhan/feedback-mini.git"
+    "url": "git+https://github.com/ihansson/feedback-mini.git"
   },
   "license": "MIT",
   "author": "Ian Hansson",
