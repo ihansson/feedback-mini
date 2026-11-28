@@ -10,20 +10,17 @@ export {
 } from "./server";
 export type { FeedbackFile, FeedbackItem, FeedbackStatus } from "./types";
 
-export interface DevFeedbackProps extends FeedbackWidgetProps {
-  /** Render the widget. Defaults to `process.env.NODE_ENV === "development"`. */
-  enabled?: boolean;
-}
+export type DevFeedbackProps = FeedbackWidgetProps;
 
 /**
- * Server Component that renders the widget in development only. The widget is
- * loaded with a dynamic import, so it never reaches production bundles.
+ * Server Component that renders the widget in development only.
+ *
+ * The guard must stay a literal `process.env.NODE_ENV` comparison: bundlers
+ * replace it at build time and drop the import below, so the widget's client
+ * chunk is never emitted for production.
  */
-export async function DevFeedback({
-  enabled = process.env.NODE_ENV === "development",
-  ...props
-}: DevFeedbackProps) {
-  if (!enabled) return null;
+export async function DevFeedback(props: DevFeedbackProps) {
+  if (process.env.NODE_ENV !== "development") return null;
   const { FeedbackWidget } = await import("@ianhan/feedback-mini");
   return <FeedbackWidget {...props} />;
 }
