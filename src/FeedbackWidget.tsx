@@ -48,6 +48,7 @@ export function FeedbackWidget({
   const [allPages, setAllPages] = useState(false);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [text, setText] = useState("");
+  const [saving, setSaving] = useState(false);
   const [active, setActive] = useState<number | null>(null);
   const [, setTick] = useState(0);
   const outlineRef = useRef<HTMLDivElement | null>(null);
@@ -66,9 +67,21 @@ export function FeedbackWidget({
     setMounted(true);
     void load();
     if (!pollInterval) return;
-    // Picks up items the agent marked done in the file.
-    const id = window.setInterval(load, pollInterval);
-    return () => window.clearInterval(id);
+    // Picks up items the agent marked done in the file, without polling hidden tabs.
+    const poll = () => {
+      if (document.visibilityState === "visible") void load();
+    };
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void load();
+    };
+    const id = window.setInterval(poll, pollInterval);
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", poll);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("focus", poll);
+    };
   }, [load, pollInterval]);
 
   // Re-place pins as layout moves, and notice client-side navigation.
@@ -177,12 +190,17 @@ export function FeedbackWidget({
   };
 
   const save = () => {
-    if (!draft || !text.trim()) return;
+    if (!draft || !text.trim() || saving) return;
     const input = { ...draft, comment: text };
+    setSaving(true);
     void run(async () => {
-      await api.create(input);
-      setDraft(null);
-      setText("");
+      try {
+        await api.create(input);
+        setDraft(null);
+        setText("");
+      } finally {
+        setSaving(false);
+      }
     });
   };
 
@@ -290,10 +308,10 @@ export function FeedbackWidget({
                   <button
                     type="button"
                     className="fbm-btn fbm-btn-primary"
-                    disabled={!text.trim()}
+                    disabled={!text.trim() || saving}
                     onClick={save}
                   >
-                    Save
+                    {saving ? "Saving…" : "Save"}
                   </button>
                 </div>
               </div>

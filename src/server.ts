@@ -28,7 +28,9 @@ export function createFileStore(file = DEFAULT_FEEDBACK_FILE): FeedbackStore {
 
   const read = async (): Promise<FeedbackFile> => {
     try {
-      return normaliseFeedbackFile(JSON.parse(await fs.readFile(absolute, "utf8")));
+      const raw = await fs.readFile(absolute, "utf8");
+      if (!raw.trim()) return emptyFeedbackFile();
+      return normaliseFeedbackFile(JSON.parse(raw));
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code === "ENOENT") return emptyFeedbackFile();
       throw error;
@@ -37,7 +39,7 @@ export function createFileStore(file = DEFAULT_FEEDBACK_FILE): FeedbackStore {
 
   const write = async (data: FeedbackFile) => {
     await fs.mkdir(path.dirname(absolute), { recursive: true });
-    const tmp = `${absolute}.${process.pid}.tmp`;
+    const tmp = `${absolute}.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}.tmp`;
     await fs.writeFile(tmp, JSON.stringify(data, null, 2) + "\n", "utf8");
     await fs.rename(tmp, absolute);
   };

@@ -94,4 +94,19 @@ describe("FeedbackWidget", () => {
       /Couldn.t reach \/api\/feedback/,
     );
   });
+
+  it("refreshes immediately when the window regains focus", async () => {
+    render(<FeedbackWidget pollInterval={60_000} />);
+    const toggle = await screen.findByRole("button", { name: /Feedback/ });
+    const before = (fetch as ReturnType<typeof vi.fn>).mock.calls.length;
+
+    data = addFeedback(data, parseNewFeedback({ comment: "Agent note", page: "/" })).data;
+    await act(async () => {
+      window.dispatchEvent(new Event("focus"));
+    });
+    await waitFor(() =>
+      expect((fetch as ReturnType<typeof vi.fn>).mock.calls.length).toBeGreaterThan(before),
+    );
+    await waitFor(() => expect(toggle.textContent).toContain("1"));
+  });
 });

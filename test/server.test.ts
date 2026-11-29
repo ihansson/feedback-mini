@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -81,5 +81,14 @@ describe("createFeedbackRoute", () => {
       1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
     ]);
     expect(data.nextId).toBe(11);
+  });
+
+  it("treats an empty feedback file as empty instead of failing", async () => {
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, "  \n", "utf8");
+    const route = createFeedbackRoute({ file, enabled: true });
+    const res = await route.GET(req("GET"));
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ nextId: 1, items: [] });
   });
 });
